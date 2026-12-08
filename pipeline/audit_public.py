@@ -5,8 +5,8 @@
   python3 pipeline/audit_public.py --staged   # only lines added in the staged diff (the pre-commit hook)
   python3 pipeline/audit_public.py --range BASE..HEAD   # only the commits (and their blobs) of one pull request
 
-Flags: credentials and keys, personal home-directory paths, e-mail addresses other than GitHub no-reply and
-Anthropic's co-author line, agent scratchpad paths, signed URLs, and any tracked PDF/EPUB/Office file or file under
+Flags: credentials and keys, personal home-directory paths, e-mail addresses other than GitHub no-reply, GitHub's
+two service addresses (Dependabot's sign-off and the web committer) and Anthropic's co-author line, agent scratchpad paths, signed URLs, and any tracked PDF/EPUB/Office file or file under
 sources/ (copyrighted course material stays local; see .gitignore). The copyright check against sources/ (8-word
 overlaps) lives in app/src/content/verbatim.test.ts for the app, and in --verbatim here for every tracked text file.
 Exit code 1 on any finding.
@@ -32,6 +32,9 @@ PATTERNS = {
 }
 MEDIA_PATH = re.compile(r'\.(png|jpe?g|gif|webp|avif|heic|tiff?|bmp|ico|mp4|mov|m4v|webm|mkv|glb|gltf)$', re.I)
 MEDIA_EMAIL = re.compile(rb'(?<![A-Za-z0-9])[A-Za-z0-9._%+-]{3,}@(?!users\.noreply\.github\.com|anthropic\.com)[A-Za-z0-9-]{3,}(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,12}(?![A-Za-z0-9])')
+# GitHub's own service addresses, exactly: Dependabot signs off as support@ and GitHub commits as noreply@ (public, not personal;
+# the rest of github.com stays flagged).
+EMAIL_ALLOW = {b'noreply@github.com', b'support@github.com'}
 HISTORY_SKIP = ('local file path',)
 MEDIA_PATTERNS = ('home path', 'local file path', 'scratchpad path')  # + MEDIA_EMAIL  # metadata leaks in binary files: paths, user names, addresses
 BLOCKED_PATH = re.compile(r'(^|/)sources/|\.(pdf|epub|docx?|pptx?|xlsx?|pem|p12|key)$|(^|/)\.env(\.|$)', re.I)
@@ -46,6 +49,8 @@ def scan(data, where, found, skip=(), media=False):
         if name in skip or (media and name == 'e-mail'):
             continue
         for m in rx.finditer(data):
+            if name == 'e-mail' and m.group(0).lower() in EMAIL_ALLOW:
+                continue
             found[name].add(f'{where}: {m.group(0)[:80].decode("utf8", "replace")}')
     if media:  # random bytes in a compressed image look like short addresses, so the e-mail rule is stricter there
         for m in MEDIA_EMAIL.finditer(data):
