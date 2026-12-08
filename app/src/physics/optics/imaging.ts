@@ -356,22 +356,36 @@ export function wienerSmooth(img: readonly number[], rows: number, cols: number,
  * Reading one site from a count n with a cutoff `nc`: "atom" when n ≥ nc. A bright atom (Poisson mean `mb`) is missed with chance eb = P(n < nc), a dark site
  * (mean `md`) is misread with chance ed = P(n ≥ nc) (the tail is summed upward, so a tiny tail is exact); the error is half the sum (equal priors).
  */
+/** How far above the cutoff `thresholdError` sums the dark tail (shared with `bestThreshold`, so both sum the same terms). */
+const darkSpan = (md: number): number => Math.ceil(md + 14 * Math.sqrt(md + 1) + 40)
 export function thresholdError(mb: number, md: number, nc: number): { err: number; eb: number; ed: number } {
   if (!(mb >= 0 && md >= 0) || !Number.isInteger(nc) || nc < 0) throw new RangeError('thresholdError: means >= 0, a whole cutoff >= 0')
   const eb = nc === 0 ? 0 : poissonCdf(nc - 1, mb)
   let ed = 0
-  const top = nc + Math.ceil(md + 14 * Math.sqrt(md + 1) + 40)
+  const top = nc + darkSpan(md)
   for (let k = top; k >= nc; k--) ed += poissonPmf(k, md)
   if (nc === 0) ed = 1
   return { err: (eb + ed) / 2, eb, ed: Math.min(1, ed) }
 }
-/** The cutoff (a whole count) with the smallest error, scanned from 0 up past both histograms; ties go to the lower cutoff. */
+/**
+ * The cutoff (a whole count) with the smallest error, scanned from 0 up past both histograms; ties go to the lower cutoff.
+ * Bit-identical to calling `thresholdError` at every cutoff: the bright sum runs upward in poissonCdf's order and the dark tail is summed downward
+ * over the same window, but each Poisson term is computed once, not once per cutoff (the scan was O(top²) exp/log calls; a bench reads it hundreds
+ * of times per slider move).
+ */
 export function bestThreshold(mb: number, md: number): { err: number; eb: number; ed: number; cutoff: number } {
+  let best = { ...thresholdError(mb, md, 0), cutoff: 0 } // also checks the means
   const top = Math.ceil(mb + md + 12 * Math.sqrt(mb + md + 1) + 20)
-  let best = { ...thresholdError(mb, md, 0), cutoff: 0 }
+  const span = darkSpan(md)
+  const dark = Array.from({ length: top + span + 1 }, (_, k) => poissonPmf(k, md))
+  let sb = 0
   for (let nc = 1; nc <= top; nc++) {
-    const e = thresholdError(mb, md, nc)
-    if (e.err < best.err) best = { ...e, cutoff: nc }
+    sb += poissonPmf(nc - 1, mb)
+    const eb = Math.min(1, sb)
+    let ed = 0
+    for (let k = nc + span; k >= nc; k--) ed += dark[k]
+    const err = (eb + ed) / 2
+    if (err < best.err) best = { err, eb, ed: Math.min(1, ed), cutoff: nc }
   }
   return best
 }

@@ -57,11 +57,25 @@ The last batch (Q12, Q13, Q14, F2-F6) is merged; see "Evidence" for its gate. Re
 Built + merged: ALL Foundations F1-F6 and Q1-Q14 (the whole course through Part V), both tracks, derivation views (#7),
 notation beats (#8), engine-backed numbers with numpy twins. Engines E1/E2/E3. Stage kinds matrix v2, two-qubit, plot.
 
-**Next action:** the owner shares the live site URL → run `promo/header-check.md` (live headers: CSP, HSTS, frame-ancestors,
-COOP/CORP; `_headers` must 404) and, if a workers.dev address shows a personal handle, consider a custom domain and
-`"workers_dev": false`. Owner-side settings the audit could not verify: branch protection on `main`, secret scanning with
-push protection, private vulnerability reporting, Dependabot alerts, the `production` environment limited to `main`, the
-Cloudflare token's scope. When new 448 notes arrive, follow the L19–L20 recipe below.
+**Next action:** triage the open Dependabot PRs. TypeScript 7 breaks the build (removed compiler-API functions our
+tooling calls), so close it or port the tooling. The others failed only on the slow OpticsBench test fixed below, so
+rebase them and re-run CI. Owner-side settings the audit could not verify: branch protection on `main`, secret scanning
+with push protection, private vulnerability reporting, the `production` environment limited to `main`, the Cloudflare
+token's scope. When new 448 notes arrive, follow the L19–L20 recipe below.
+
+**DONE (2026-12-08): the live site passed the header check** (`promo/header-check.md`: CSP with `default-src 'none'`
+and `frame-ancestors 'none'`, HSTS, nosniff, COOP/CORP, `_headers` 404, immutable assets). **The slow CI tests are fixed.**
+The OpticsBench "every preset is valid" test took 2.4 s locally and timed out at 5 s on GitHub runners, failing
+Dependabot PRs. Causes and fixes:
+- `bestThreshold` (`physics/optics/imaging.ts`) re-summed the Poisson terms at every cutoff (O(n²) exp/log). It now
+  computes each term once and sums in the same order, so results are bit-identical.
+- `poissonSumError` (`physics/readout/classify.ts`) had the same pattern; it now uses running sums.
+- The B5 exposure bench computed four full-enumeration errors but shows two; they are now computed only when read.
+
+The test now takes 0.42 s; the U-curve bench went from 1.1 s to 62 ms, and the exposure bench at its slider maximums
+from ~1 s to 40 ms. Two new tests pin the fast scans to the old ones with `toStrictEqual`. The Rydberg 200-point scan
+test (`qc/atoms.test.ts`, 2.4 s) ran the same scans twice; it now reuses them (1.2 s). Gate 355 files / 19,167 tests;
+full preview e2e 428 passed.
 
 **DONE (2026-11-23): GANDALF batch — Optics Lab experiment track, Papers B5/B6/P2, public-launch hardening.**
 Rulings `docs/roles/decisions/gandalf-batch.md` G1–G6; plans `P-optics-experiment-track.md`, `P-B5-story.md`,
@@ -546,6 +560,12 @@ cinematic UI design** → extract skill → L2 → L7 → Babylon /lab.
   round `l13-squeeze`; `wave-lab` still deferred (R7). `translateBySteps` throws on content above `P_CUT`.
 
 ## Hard-won platform knowledge
+- A Mac on battery in Low Power Mode that idle-sleeps mid-run makes the preview e2e take hours, and the scroll-sync story
+  tests then fail on timing alone (11 failures in one 10.5 h run; the same tree passed 428/428 in 31 min with sleep
+  blocked). Run the suite as `caffeinate -i npx playwright test --project=preview`, and prefer mains power.
+- GitHub runners are about twice as slow as the dev Mac. A unit test over about 2 s locally is a CI timeout risk at
+  vitest's 5 s default. Profile it before raising the timeout: so far each one was an O(n²) re-summation or repeated
+  work.
 - `Math.atan2(-0, -0)` is −π in JS, so `ketAlong(neg3([0,0,1]))` used to return −|1⟩: AmplitudeBars showed |+x⟩ as
   (0.707, −0.707). `ketAlong` now fixes the azimuth at 0 at the poles, and `spin.test.ts` pins all six axis kets to `KET`
   exactly (not up to phase). Any new "ket from a direction" helper needs the same pole guard.

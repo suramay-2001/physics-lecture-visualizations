@@ -186,13 +186,15 @@ describe('Raman light, the sandwich and the Rydberg gate', () => {
     near(gateError(RYD_IDEAL), 0, 1e-15)
   })
   it('the best error over the 200-point scan equals numpy at three decays and falls as the minus two thirds power of B tau', () => {
-    for (const e of FX.rydBest) {
-      const b = rydbergBest(e.gamma)
-      near(b.omega, e.omega, 1e-12)
-      near(b.error, e.error, 1e-12)
-    }
+    // the fixture's three decays are exactly 1/tau for these taus, so each 200-point scan (200 pulse simulations) runs once and serves both checks
     const taus = [1e4, 1e5, 1e6]
     const bests = taus.map((t) => rydbergBest(1 / t))
+    const rows = FX.rydBest as { gamma: number; omega: number; error: number }[]
+    expect(rows.map((e) => e.gamma)).toEqual(taus.map((t) => 1 / t))
+    rows.forEach((e, i) => {
+      near(bests[i].omega, e.omega, 1e-12)
+      near(bests[i].error, e.error, 1e-12)
+    })
     near(logSlope(taus, bests.map((b) => b.error)), -FX.rydSlopes.error, 1e-9)
     near(logSlope(taus, bests.map((b) => b.omega)), -FX.rydSlopes.omega, 1e-9)
   })

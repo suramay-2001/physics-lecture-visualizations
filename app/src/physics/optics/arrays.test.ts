@@ -177,6 +177,21 @@ describe('the cutoff on counts', () => {
     for (let nc = 0; nc < 20; nc++) expect(thresholdError(9.2, 0.2, nc).err).toBeGreaterThanOrEqual(b.err - 1e-18)
     expect(bestThreshold(4, 4).err).toBeCloseTo(0.5, 10) // nothing to tell apart: the best is cutoff 0 or beyond, error one half
   })
+  it('bestThreshold is bit-identical to calling thresholdError at every cutoff (the one-pass scan changes speed, not values)', () => {
+    const slow = (mb: number, md: number) => {
+      const top = Math.ceil(mb + md + 12 * Math.sqrt(mb + md + 1) + 20)
+      let best = { ...thresholdError(mb, md, 0), cutoff: 0 }
+      for (let nc = 1; nc <= top; nc++) {
+        const e = thresholdError(mb, md, nc)
+        if (e.err < best.err) best = { ...e, cutoff: nc }
+      }
+      return best
+    }
+    for (const [mb, md] of [[9.2, 0.2], [30, 0.3], [0, 0], [4, 4], [0.5, 0], [5, 4.9], [120, 8], [400, 40], [1e-3, 1e-4], [62.5, 1.25]]) {
+      expect(bestThreshold(mb, md), `${mb}, ${md}`).toStrictEqual(slow(mb, md))
+    }
+    expect(() => bestThreshold(-1, 0)).toThrow(RangeError)
+  })
   it('the separation grows as √τ (four times the exposure doubles d′) and the error falls with the exposure', () => {
     const d1 = dPrime(5.4, 0.052)
     const d4 = dPrime(4 * 5.4, 4 * 0.052)

@@ -865,8 +865,8 @@
     "semantic_hash": ""
   },
   "BUILD-LOG.md": {
-    "mtime": 1795396965.5625312,
-    "ast_hash": "f67f136d47614eb991b8cebd8bcb6ced",
+    "mtime": 1795409618.289415,
+    "ast_hash": "fc7654b5d0d7c5d6b875b02a1a7af3d2",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -5410,8 +5410,8 @@
     "semantic_hash": ""
   },
   "app/src/content/papers/meta.generated.ts": {
-    "mtime": 1795405068.510877,
-    "ast_hash": "e09dd2ba5ed0b0f2e8f9a9748de7a57e",
+    "mtime": 1795407225.227676,
+    "ast_hash": "5a2b0b9ddaf6bb5ede3b7de698ac377a",
     "semantic_hash": ""
   },
   "app/src/content/papers/pack.ts": {
@@ -5905,8 +5905,8 @@
     "semantic_hash": ""
   },
   "app/src/papers/papersContent.test.ts": {
-    "mtime": 1795401446.8339424,
-    "ast_hash": "288ddea6ec62a0d3f6c741d8a7e14145",
+    "mtime": 1795407225.228424,
+    "ast_hash": "5bf2d623c20edd69407fac66b659e4f7",
     "semantic_hash": ""
   },
   "app/src/papers/params.ts": {
@@ -7215,8 +7215,8 @@
     "semantic_hash": ""
   },
   "pipeline/course.papers.json": {
-    "mtime": 1795396548.928142,
-    "ast_hash": "87121098c563566fefdb3e2bcb787d80",
+    "mtime": 1795407225.2311354,
+    "ast_hash": "9274acab2fdf2bb216fa41e23d42ee50",
     "semantic_hash": ""
   },
   "pipeline/films/checks/f1-euler-limit.ts": {
@@ -10110,8 +10110,8 @@
     "semantic_hash": ""
   },
   "app/e2e/optics.spec.ts": {
-    "mtime": 1795401371.2029607,
-    "ast_hash": "18d60635dbc73e89ca72ab02164e0de4",
+    "mtime": 1795407630.9980087,
+    "ast_hash": "d55672e493dec12d224a4e27a710bfbb",
     "semantic_hash": ""
   },
   "app/src/content/qc709/Q20.glossary.ts": {
@@ -10730,8 +10730,8 @@
     "semantic_hash": ""
   },
   "app/src/physics/qc/atoms.test.ts": {
-    "mtime": 1793240247.1190863,
-    "ast_hash": "c37ece0e7cb3f98cb237217e751cf868",
+    "mtime": 1796756926.7520719,
+    "ast_hash": "43818db77c826b9decbcd6041f279476",
     "semantic_hash": ""
   },
   "app/src/physics/qc/atoms.ts": {
@@ -15950,8 +15950,8 @@
     "semantic_hash": ""
   },
   "app/src/physics/optics/imaging.ts": {
-    "mtime": 1795401371.210502,
-    "ast_hash": "12d539535472afb7a90afeb4f32e77dc",
+    "mtime": 1796756734.2917578,
+    "ast_hash": "300c012f4e043c52814c49f8f89697ba",
     "semantic_hash": ""
   },
   "app/src/physics/qec/timing.test.ts": {
@@ -16035,13 +16035,13 @@
     "semantic_hash": ""
   },
   "app/src/content/papers/B5.glossary.ts": {
-    "mtime": 1795400998.0845673,
-    "ast_hash": "e87b1620ffc4ddeb74d4da17cec3f417",
+    "mtime": 1795407225.2246237,
+    "ast_hash": "4e0bc31840b6339b870940ac8df01125",
     "semantic_hash": ""
   },
   "app/src/content/papers/B5.paper.ts": {
-    "mtime": 1795404579.309742,
-    "ast_hash": "89b157d74bb5ea2141f640c84d7a99c2",
+    "mtime": 1795407225.225517,
+    "ast_hash": "fd5ebcbd422ee10abee3fbcf9763b76e",
     "semantic_hash": ""
   },
   "app/src/papers/recipes.b5.test.ts": {
@@ -16050,8 +16050,8 @@
     "semantic_hash": ""
   },
   "app/src/papers/recipes.b5.ts": {
-    "mtime": 1795400998.088869,
-    "ast_hash": "b8774b045e587c9fe39c8603c975c994",
+    "mtime": 1795407225.2289088,
+    "ast_hash": "f628b7f46e64ea667c40ed974db3b047",
     "semantic_hash": ""
   },
   "app/src/physics/__fixtures__/claims-papers/b5.json": {
@@ -16065,13 +16065,13 @@
     "semantic_hash": ""
   },
   "app/src/physics/readout/classify.test.ts": {
-    "mtime": 1795400998.091645,
-    "ast_hash": "00da41fc7c9040e8de9098e2c6d68b98",
+    "mtime": 1796756734.292146,
+    "ast_hash": "356ef3dc34fc38e32165ad59d4f9ba33",
     "semantic_hash": ""
   },
   "app/src/physics/readout/classify.ts": {
-    "mtime": 1795400998.091996,
-    "ast_hash": "8ee1fffc687132ad88a91b9b304457ac",
+    "mtime": 1796756734.292712,
+    "ast_hash": "303045acf0a44bfc1ea532008eab76fd",
     "semantic_hash": ""
   },
   "app/src/stage/svg/cameraFrameB5.test.tsx": {
@@ -16080,8 +16080,8 @@
     "semantic_hash": ""
   },
   "app/src/widgets/opticsBench/presetsB5.ts": {
-    "mtime": 1795400998.0955002,
-    "ast_hash": "c6bfe7aea82f2190a3cd7dc622aff983",
+    "mtime": 1796756734.293165,
+    "ast_hash": "7fb260d82ef82be514d04e42d7810ecb",
     "semantic_hash": ""
   },
   "pipeline/claims_papers/b5.py": {
@@ -16170,8 +16170,8 @@
     "semantic_hash": ""
   },
   "app/src/physics/optics/arrays.test.ts": {
-    "mtime": 1795401371.2097409,
-    "ast_hash": "d6f26bd9d5ba6e430ad1eea71a3b236a",
+    "mtime": 1796756734.2913344,
+    "ast_hash": "adaef0b1822dd9a7008b448ac149f50e",
     "semantic_hash": ""
   },
   "app/src/physics/optics/arrays.ts": {
@@ -16205,8 +16205,8 @@
     "semantic_hash": ""
   },
   "app/src/content/papers/B6.paper.ts": {
-    "mtime": 1795404794.6311593,
-    "ast_hash": "95cb9bdaff46b577cebbcff1a62fcfd3",
+    "mtime": 1795407225.226408,
+    "ast_hash": "19c01394420d16f44f0d9d8f6c679f1a",
     "semantic_hash": ""
   },
   "app/src/papers/recipes.b6.test.ts": {
@@ -16215,8 +16215,8 @@
     "semantic_hash": ""
   },
   "app/src/papers/recipes.b6.ts": {
-    "mtime": 1795404385.8874478,
-    "ast_hash": "da323600271b5ab811d65a63a9d975ad",
+    "mtime": 1795407225.2293463,
+    "ast_hash": "52496eea32ea440a4e7fbc20f3c87b22",
     "semantic_hash": ""
   },
   "app/src/physics/__fixtures__/claims-papers/b6.json": {
@@ -16255,8 +16255,8 @@
     "semantic_hash": ""
   },
   "app/src/content/papers/P2.paper.ts": {
-    "mtime": 1795404995.8767223,
-    "ast_hash": "3475fed4be00ba614d6c058d87ecbd7c",
+    "mtime": 1795407225.2271597,
+    "ast_hash": "9e049176a47440af4caa5f556e0a9e91",
     "semantic_hash": ""
   },
   "app/src/papers/recipes.p2.test.ts": {
@@ -16285,8 +16285,8 @@
     "semantic_hash": ""
   },
   "app/src/physics/readout/gandalf.ts": {
-    "mtime": 1795404409.7260554,
-    "ast_hash": "7eb29248003e96f8908e7b3e794dfd4f",
+    "mtime": 1795407553.0057921,
+    "ast_hash": "3b1beec90cdf81ea2a45481a2fd6761d",
     "semantic_hash": ""
   },
   "app/src/widgets/opticsBench/presetsP2.ts": {
@@ -16307,6 +16307,16 @@
   "docs/roles/audits/optics-experiment-track-review.md": {
     "mtime": 1795403414.812044,
     "ast_hash": "fac8f9b6522a836e5630dad1ffa0493f",
+    "semantic_hash": ""
+  },
+  "docs/roles/audits/papers-B5B6-review.md": {
+    "mtime": 1795407225.2299175,
+    "ast_hash": "c7a792a47506023812998e85f0c3b0e1",
+    "semantic_hash": ""
+  },
+  "docs/roles/audits/papers-P2-review.md": {
+    "mtime": 1795407225.2304282,
+    "ast_hash": "08008bb594c3525a8e08f4603764ef0d",
     "semantic_hash": ""
   }
 }

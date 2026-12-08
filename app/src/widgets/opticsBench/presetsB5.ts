@@ -36,9 +36,15 @@ const model = (p: OpticsParams, sigma: number, tau: number) => {
   const b = tau * p.background
   return { s, bright: s.map((x) => b + x), dark: [b, b, b], llr: llrWeights(s, b) }
 }
+/** The four exact errors, each computed only when read: every one enumerates all count triples, and the exposure bench shows two of the four (at the top of its sliders the unread Gaussian-shaped sum alone took about 0.4 s). */
 const exact = (p: OpticsParams, sigma: number, tau: number) => {
   const m = model(p, sigma, tau)
-  return { llr: bayesError(m.bright, m.dark), gauss: statisticError(m.s, m.bright, m.dark).err, flat: statisticError([1, 1, 1], m.bright, m.dark).err, centre: statisticError([1, 0, 0], m.bright, m.dark).err }
+  return {
+    get llr() { return bayesError(m.bright, m.dark) },
+    get gauss() { return statisticError(m.s, m.bright, m.dark).err },
+    get flat() { return statisticError([1, 1, 1], m.bright, m.dark).err },
+    get centre() { return statisticError([1, 0, 0], m.bright, m.dark).err },
+  }
 }
 
 /** A chance as a percentage, and the box's d′² at exposure tau (helpers sit above the presets: the source lint reads each preset from its `curves:` on). */

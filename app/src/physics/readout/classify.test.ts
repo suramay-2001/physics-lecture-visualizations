@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest'
 import claims from '../__fixtures__/claims-papers/b5.json'
 import checks from '../__fixtures__/readout-b5.json'
-import { normalTail } from '../optics/imaging'
+import { normalTail, poissonCdf } from '../optics/imaging'
 import * as C from './classify'
 
 const K = claims.values as Record<string, number>
@@ -72,6 +72,25 @@ describe('the likelihood-ratio weights and the exact errors', () => {
     const m1 = 9 * BG + NPH * C.boxShare(3, SIG)
     near(C.poissonSumError(m1, 9 * BG).err, K.b5SquarePoisson)
     near(C.poissonSumError(m1, 9 * BG).err, K.b5ErrSquare3)
+  })
+  it('poissonSumError is bit-identical to calling poissonCdf at every cutoff (the running sums change speed, not values)', () => {
+    const slow = (m1: number, m0: number) => {
+      let best = Infinity
+      let cutoff = 0
+      const top = Math.ceil(m1 + 10 * Math.sqrt(m1) + 20)
+      for (let c = 0; c <= top; c++) {
+        const e = 0.5 * (1 - poissonCdf(c - 1, m0) + poissonCdf(c - 1, m1))
+        if (e < best) {
+          best = e
+          cutoff = c
+        }
+      }
+      return { err: best, cutoff }
+    }
+    for (const [m1, m0] of [[9 * BG + NPH * C.boxShare(3, SIG), 9 * BG], [0, 0], [4, 4], [0.5, 0], [60, 10.8], [300, 3], [1e-3, 1e-4]]) {
+      expect(C.poissonSumError(m1, m0), `${m1}, ${m0}`).toStrictEqual(slow(m1, m0))
+    }
+    expect(() => C.poissonSumError(5, -1)).toThrow(RangeError)
   })
   it('exposure: twice the light and background halves ... the errors at tau = 1/2 and 2 and the square-root law', () => {
     const scaled = (tau: number) => ({ b: bright.map((x) => tau * x), d: dark.map((x) => tau * x), w: C.llrWeights(sig.map((x) => tau * x), tau * BG) })

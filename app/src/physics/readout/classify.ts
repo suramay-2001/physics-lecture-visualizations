@@ -149,12 +149,18 @@ export function poissonSumError(m1: number, m0: number): { err: number; cutoff: 
   let best = Infinity
   let cutoff = 0
   const top = Math.ceil(m1 + 10 * Math.sqrt(m1) + 20)
+  // Running sums in poissonCdf's own order: bit-identical to calling poissonCdf(c - 1, ·) at every cutoff, but O(top), not O(top²).
+  // Cutoff 0 still calls it, which also checks both means.
+  let s0 = 0
+  let s1 = 0
   for (let c = 0; c <= top; c++) {
-    const e = 0.5 * (1 - poissonCdf(c - 1, m0) + poissonCdf(c - 1, m1))
+    const e = c === 0 ? 0.5 * (1 - poissonCdf(-1, m0) + poissonCdf(-1, m1)) : 0.5 * (1 - Math.min(1, s0) + Math.min(1, s1))
     if (e < best) {
       best = e
       cutoff = c
     }
+    s0 += poissonPmf(c, m0)
+    s1 += poissonPmf(c, m1)
   }
   return { err: best, cutoff }
 }
